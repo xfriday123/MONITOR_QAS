@@ -1,0 +1,89 @@
+<mvc:View controllerName="ui5monitor.controller.Vista_Doc_Relat"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <App id="app">
+    	<pages>
+            <Page class="page_background_img">
+                <customHeader>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://nav-back" press="pressVolver"/>
+						</contentLeft>
+						<contentMiddle>
+							<Toolbar>
+								<Title level="H3" text="Documentos Relativos"/>
+								<!-- <core:Icon src="sap-icon://travel-expense-report" class="size2 etiqueta_color"></core:Icon> -->
+							</Toolbar>
+						</contentMiddle>
+					</Bar>
+				</customHeader>
+                <content>
+                        <Table id="idTablaFiltro" mode="MultiSelect"  items="{myParam>/buscar_documentos}"  growing="true" growingThreshold="50" >
+						<columns>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Id"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="OC"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Posición"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Ruc Prov."/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Fecha ingreso"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Referencia"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="HES"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Doc. Ing"/>
+							</Column>
+					        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Pos Ing"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Descripción"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center" visible="false">
+								<Text text="Cantidad"/>
+							</Column>
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Importe"/>
+							</Column>
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Uni. Med"/>
+							</Column>	                                                                                                                                                                                                                                                                                         	                            	
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<Text text="{myParam>ABC1}"/>
+									<Text text="{myParam>ABC2}"/>
+									<Text text="{myParam>ABC3}"/>
+									<Text text="{myParam>ABC4}"/>
+									<Text text="{myParam>ABC5}"/>
+									<Text text="{myParam>ABC6}"/>
+									<Text text="{myParam>ABC7}"/>
+									<Text text="{myParam>ABC8}"/>
+									<Text text="{myParam>ABC9}"/>
+									<Text text="{myParam>ABC10}"/>
+									<Text text="{myParam>ABC11}"/>
+									<Text text="{myParam>ABC12}"/>
+									<Text text="{myParam>ABC13}"/>
+
+								</cells>
+							</ColumnListItem>
+						</items>
+					    </Table>                  
+                </content>
+            </Page>
+		</pages>
+    </App>
+</mvc:View>

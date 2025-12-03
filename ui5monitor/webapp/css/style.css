@@ -1,0 +1,9 @@
+/* Enter your custom styles herebackground-image: url('../img/FondoSmartProviderjrc.png'); */
+.page_background_img {
+  
+  background-size: 100% 100%;
+  opacity: 90%;
+}
+.sapMBtnInner{
+  background: #5657AA !important
+}

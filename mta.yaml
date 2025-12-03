@@ -1,0 +1,82 @@
+_schema-version: "3.2"
+ID: Monitor_qas
+version: 0.0.1
+modules:
+- name: monitor-qas-approuter
+  type: approuter.nodejs
+  path: monitor-qas-approuter
+  requires:
+  - name: Monitor_qas_html_repo_runtime
+  - name: uaa_Monitor_qas
+  - name: Monitor_qas-destination-service
+    group: destinations
+    properties:
+      forwardAuthToken: false
+      name: ui5
+      url: https://ui5.sap.com
+  parameters:
+    disk-quota: 256M
+    memory: 256M
+- name: Monitor_qas_ui_deployer
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: Monitor_qas_html_repo_host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - ui5monitor.zip
+      name: ui5monitor
+      target-path: resources/
+- name: ui5monitor
+  type: html5
+  path: ui5monitor
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
+resources:
+- name: Monitor_qas_html_repo_runtime
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-runtime
+- name: uaa_Monitor_qas
+  type: org.cloudfoundry.managed-service
+  parameters:
+    path: ./xs-security.json
+    service: xsuaa
+    service-name: Monitor_qas-xsuaa-service
+    service-plan: application
+- name: Monitor_qas_html_repo_host
+  type: org.cloudfoundry.managed-service
+  parameters:
+    service: html5-apps-repo
+    service-plan: app-host
+- name: Monitor_qas-destination-service
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      HTML5Runtime_enabled: false
+      init_data:
+        instance:
+          destinations:
+          - Authentication: NoAuthentication
+            Name: ui5
+            ProxyType: Internet
+            Type: HTTP
+            URL: https://ui5.sap.com
+          existing_destinations_policy: update
+      version: 1.0.0
+    service: destination
+    service-name: Monitor_qas-destination-service
+    service-plan: lite
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true

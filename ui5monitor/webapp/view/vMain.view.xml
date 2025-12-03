@@ -1,0 +1,189 @@
+<mvc:View controllerName="ui5monitor.controller.vMain"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+   
+    								<f:SimpleForm id="SimpleFormToolbar" editable="true" layout="ResponsiveGridLayout" class="sapUiContentPadding">
+									<f:content>
+										<Toolbar height="10px">
+											<ToolbarSpacer/>
+										</Toolbar>
+										<Label id="label01" text="Sociedad" design="Bold" required="true"/>
+										<Input id="input01" type="Text" placeholder="Ingrese sociedad ..." visible="true"
+											valueStateText=""/>
+
+										<Label id="label22" text="Proveedor" design="Bold" required="false"/>
+										<Input id="input22" type="Text" placeholder="Ingrese proveedor ..." visible="true"
+											valueStateText=""/>
+
+										<Label id="label33" text="Fecha registro portal" design="Bold" required="true"/>
+										<DatePicker  id="picker_Pedido33" dateValue="{/date1}" required="true" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy"
+										valueStateText="La fecha de pedido no debe estar vacía."/>
+                                        <DatePicker  id="picker_Pedido334" dateValue="{/date1}" required="true" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy"
+										valueStateText="La fecha de pedido no debe estar vacía."/>
+
+										<Label id="label44" text="Fecha Emision" design="Bold" visible="true" required="true"/>
+										<DatePicker  id="picker_Pedido44" dateValue="{/date1}" required="true" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy"
+										valueStateText="La fecha de pedido no debe estar vacía."/>
+                                        <DatePicker  id="picker_Pedido445" dateValue="{/date1}" required="true" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy"
+										valueStateText="La fecha de pedido no debe estar vacía."/>
+
+										<Label id="label55" text="Fecha Vencimiento" design="Bold" visible="true" required="false"/>
+										<DatePicker  id="picker_Pedido55" dateValue="{/date1}" required="false" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy"
+										valueStateText="La fecha de pedido no debe estar vacía."/>
+                                        <DatePicker  id="picker_Pedido555" dateValue="{/date1}" required="false" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy"
+										valueStateText="La fecha de pedido no debe estar vacía."/>
+
+										<Label id="label3" text="Estado" design="Bold" visible="true" required="true"/>
+										<ComboBox id="idEstado" width="265px" items="{ path: 'myParam>/listEstado'}" placeholder="Seleccione Estado">
+											<core:Item key="{myParam>codigo}" text="{myParam>codigo} - {myParam>descripcion}"/>
+										</ComboBox>								
+																	
+									
+										<Toolbar height="10px">
+											<ToolbarSpacer/>
+                                            <ToolbarSpacer/>
+										</Toolbar>
+										<Label id="labelzz" text="Estado" design="Bold" visible="false"/>
+										<Input id="clienteInputzz" width="100%" fieldWidth="40%" editable="true" placeholder="Ingrese cliente ..." visible="false"/>	
+										<Label id="labelzzz" text="Estado" design="Bold" visible="false"/>
+										<Input id="clienteInputzzz" width="100%" fieldWidth="40%" editable="true" placeholder="Ingrese cliente ..." visible="false"/>                                        
+
+								
+										
+									
+										<Label id="label18" text="Fecha de zarpe" design="Bold" visible="false"/>
+										<DatePicker id="picker_zarpe1" dateValue="{/date3}" required="true" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" visible="false"/>
+										<DatePicker id="picker_zarpe2" dateValue="{/date4}" required="true" valueFormat="yyyyMMdd" displayFormat="dd.MM.yyyy" visible="false"/>
+									</f:content>
+								</f:SimpleForm>
+                        <Table id="idTablaFiltro" mode="MultiSelect"  items="{myParam>/buscar_documentos}"  growing="true" growingThreshold="50" >
+						<headerToolbar>
+							<Toolbar>
+								<Title text="Lista de registros" level="H2"/>
+                                <Button  text="Pos.factura" id="btn_buscar_documentos" press="f_buscar_pfactura" icon="sap-icon://search"  class="sapUiSmallMarginEnd" />
+                                <Button  text="Docs.asignados" id="btn_buscar_documentosrel" press="f_buscar_documentosrel"  icon="sap-icon://email"  class="sapUiSmallMarginEnd" />
+                                <Button  text="Pre-registrar" id="btn_exportar_documentos"  press="f_buscar_documentos" icon="sap-icon://arrow-left" class="sapUiSmallMarginEnd"/>		
+								<Button  text="Log" id="btn_log"  press="f_buscar_documentoslog" icon="sap-icon://accelerated" class="sapUiSmallMarginEnd"/>						
+								<Button  text="Visualizar Doc. Prv." id="btn_Vis_doc"  press="f_vis_doc" icon="sap-icon://document-text" class="sapUiSmallMarginEnd"/>						
+								<Button  text="Factura Observada" id="btn_f_observada"  press="f_buscar_documentos" icon="sap-icon://vds-file" class="sapUiSmallMarginEnd"/>								
+							</Toolbar>
+						</headerToolbar>
+						<columns>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Estado"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Escenario"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Sociedad"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Ruc Prov."/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Proveedor"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Nombre"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Cond. Pago"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Tp.Doc."/>
+							</Column>
+					        <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Correl. Fact."/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Referencia"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Cod.Det."/>
+							</Column>
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Fe. Emis."/>
+							</Column>
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Fe.Reg.SP"/>
+							</Column>	
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Fe. Venc."/>
+							</Column>
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Fe. Base"/>
+							</Column>     
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Fe. Contab."/>
+							</Column>  
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Ind. IVA"/>
+							</Column>      
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Doc. Log."/>
+							</Column>      
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Ejercicio"/>
+							</Column>          
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Doc. FI"/>
+							</Column>   
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Imp.Neto"/>
+							</Column>      
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Imp.IGV"/>
+							</Column>  
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Imp.Bruto"/>
+							</Column>  
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Moneda"/>
+							</Column>    
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="Glosa"/>
+							</Column>    
+						    <Column minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+								<Text text="D. trans"/>
+							</Column>     							                                                                                                                                                                                                                                                                                        	                            	
+						</columns>
+						<items>
+							<ColumnListItem type="Navigation">
+								<cells>
+									<Text text="{myParam>ESTADO}"/>
+									<Text text="{myParam>VBELN}"/>
+<!-- 								<Text text="{path: 'VBELN',formatter: '.txtVbelnForm'}"/>press="pressDetail
+									<Text text="{BSTKD}"/> -->
+									<Text text="{myParam>ABC1}"/>
+									<Text text="{myParam>ABC2}"/>
+									<Text text="{myParam>ABC3}"/>
+									<Text text="{myParam>ABC4}"/>
+									<Text text="{myParam>ABC5}"/>
+									<Text text="{myParam>ABC6}"/>
+									<Text text="{myParam>ABC7}"/>
+									<Text text="{myParam>ABC8}"/>
+									<Input value="" type="Text" />
+									<Text text="{myParam>ABC10}"/>
+									<Text text="{myParam>ABC11}"/>
+									<Text text="{myParam>ABC12}"/>
+									<Input value="" type="Text" />
+									<Input value="" type="Text" />
+									<Input value="" type="Text" />
+									<Text text="{myParam>ABC16}"/>
+									<Text text="{myParam>ABC17}"/>
+									<Text text="{myParam>ABC18}"/>
+									<Text text="{myParam>ABC19}"/>
+									<Text text="{myParam>ABC20}"/>
+									<Text text="{myParam>ABC21}"/>									
+									<Text text="{myParam>ABC22}"/>
+									<Input value="" type="Text" />
+
+								</cells>
+							</ColumnListItem>
+						</items>
+					    </Table>                                
+  
+</mvc:View>

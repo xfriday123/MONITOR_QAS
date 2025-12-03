@@ -1,0 +1,149 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "ui5monitor",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.5",
+      "toolsId": "b813f64d-38ff-4edf-aef6-013b73af8bd9"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ui5monitor.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "ui5monitor.view",
+        "async": true,
+        "viewPath": "ui5monitor.view"
+      },
+      "routes": [
+        {
+          "name": "RoutevMain",
+          "pattern": ":?query:",
+          "target": [
+            "vMain"
+          ]
+        },
+        {
+          "name": "vMain",
+          "pattern": "vMain",
+          "titleTarget": "vMain",
+          "target": "vMain"
+        },
+        {
+            "name": "Vista_Doc_Detail",
+            "pattern": "Vista_Doc_Detail",
+            "target": [
+                "Vista_Doc_Detail"
+            ]
+        },
+        {
+            "name": "Vista_Doc_Relat",
+            "pattern": "Vista_Doc_Relat",
+            "target": [
+                "Vista_Doc_Relat"
+            ]
+        },
+        {
+            "name": "Vista_Log",
+            "pattern": "Vista_Log",
+            "target": [
+                "Vista_Log"
+            ]
+        }                                                                 
+      ],
+      "targets": {
+        "vMain": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "vMain",
+          "viewName": "vMain"
+        },
+        "Vista_Doc_Detail": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "Vista_Doc_Detail",
+            "viewName": "Vista_Doc_Detail"
+        },
+        "Vista_Doc_Relat": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "Vista_Doc_Relat",
+            "viewName": "Vista_Doc_Relat"
+        },
+        "Vista_Log": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "Vista_Log",
+            "viewName": "Vista_Log"
+        }                      
+      }
+    },
+    "rootView": {
+      "viewName": "ui5monitor.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
